@@ -97,6 +97,7 @@ const createBackgroundMovingLines = (
     if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
       canvas.width = width * dpr
       canvas.height = height * dpr
+      linesSets = []
     }
 
     ctx.setTransform(1, 0, 0, 1, 0, 0) // Reset scale to identical.
@@ -107,7 +108,6 @@ const createBackgroundMovingLines = (
     const { lineWidth, lineColor, distance, sets: linesSetsLength } = getSettings()
 
     const { width, height } = canvas
-    const isResized = canvas.width !== width || canvas.height !== height
 
     const axis1Size = width
     const axis2Size = height
@@ -123,7 +123,7 @@ const createBackgroundMovingLines = (
     ctx.shadowOffsetY = 0
     ctx.shadowColor = lineColor
 
-    if (linesSets.length === 0 || isResized) {
+    if (linesSets.length === 0) {
       linesSets = Array(linesSetsLength)
         .fill(null)
         .map(() => createLinesSet({ positionsLength, margin, distance, size: axis2Size }))
@@ -214,6 +214,7 @@ const createBackgroundMovingLines = (
           if (runningControl === undefined) {
             run()
           }
+          transitionControl?.cancel()
           transitionControl = createAnimation({
             duration: node.settings.duration.enter,
             onUpdate(progress) {
@@ -228,11 +229,14 @@ const createBackgroundMovingLines = (
           if (runningControl === undefined) {
             run()
           }
+          transitionControl?.cancel()
+          transitionControl = undefined
           canvas.style.opacity = '1'
           break
         }
 
         case 'exiting': {
+          transitionControl?.cancel()
           transitionControl = createAnimation({
             duration: node.settings.duration.exit,
             onUpdate(progress) {

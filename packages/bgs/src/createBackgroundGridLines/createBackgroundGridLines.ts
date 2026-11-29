@@ -138,6 +138,7 @@ const createBackgroundGridLines = (props: CreateBackgroundGridLinesProps): Backg
         case 'entering': {
           setup()
           draw()
+          transitionControl?.cancel()
           transitionControl = createAnimation({
             duration: node.settings.duration.enter,
             onUpdate(progress) {
@@ -150,11 +151,14 @@ const createBackgroundGridLines = (props: CreateBackgroundGridLinesProps): Backg
         case 'entered': {
           setup()
           draw()
+          transitionControl?.cancel()
+          transitionControl = undefined
           canvas.style.opacity = '1'
           break
         }
 
         case 'exiting': {
+          transitionControl?.cancel()
           transitionControl = createAnimation({
             duration: node.settings.duration.exit,
             onUpdate(progress) {
