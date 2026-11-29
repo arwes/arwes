@@ -32,8 +32,8 @@ If applicable, add screenshots to help explain your problem.
 
 ## Development environment
 
-- Packages version: [e.g. 1.0.0-alpha.14]
-- Node.js and NPM version: [e.g. Node.js 12.18, NPM 6.14]
+- Packages version: [e.g. 1.0.0-next.25020502]
+- Node.js and NPM version: [e.g. Node.js 20.x, NPM 10.x]
 - OS: [e.g. Ubuntu 20.04]
 
 ## Testing environment
