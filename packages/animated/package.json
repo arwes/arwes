@@ -44,6 +44,7 @@
   },
   "dependencies": {
     "@arwes/animator": "^1.0.0-next.25020502",
+    "@motionone/dom": "10",
     "csstype": "3",
     "tslib": "2"
   },
