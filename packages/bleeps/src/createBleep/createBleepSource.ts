@@ -30,8 +30,20 @@ const createBleepSource = (props: BleepSourceProps): BleepSource => {
 
   source.connect(gain)
 
+  const finish = (): void => {
+    if (isPlayed) {
+      return
+    }
+
+    isPlaying = false
+    isPlayed = true
+    source.disconnect(gain)
+  }
+
+  source.onended = finish
+
   const play = (): void => {
-    if (!isPlaying) {
+    if (!isPlaying && !isPlayed) {
       source.start()
       isPlaying = true
     }
@@ -40,9 +52,7 @@ const createBleepSource = (props: BleepSourceProps): BleepSource => {
   const stop = (): void => {
     if (!isPlayed) {
       source.stop()
-      source.disconnect(gain)
-      isPlaying = false
-      isPlayed = true
+      finish()
     }
   }
 
