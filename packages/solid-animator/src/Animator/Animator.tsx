@@ -30,6 +30,7 @@ const Animator: Component<AnimatorProps> = (props) => {
 
   const settingsComponentRef: { current: AnimatorSettingsPartial } = { current: {} }
   const settingsDynamicRef: { current: AnimatorSettingsPartial | null } = { current: null }
+  let isDisposed = false
 
   const getParentInterface = createMemo<AnimatorInterface | undefined>(() =>
     props.root ? undefined : parentAnimatorInterface
@@ -104,7 +105,9 @@ const Animator: Component<AnimatorProps> = (props) => {
 
     if (animatorInterface) {
       queueMicrotask(() => {
-        animatorInterface.node.send('setup')
+        if (!isDisposed && getAnimatorInterface() === animatorInterface) {
+          animatorInterface.node.send('setup')
+        }
       })
     }
   })
@@ -122,12 +125,16 @@ const Animator: Component<AnimatorProps> = (props) => {
 
     if (animatorInterface) {
       queueMicrotask(() => {
-        animatorInterface.node.send('update')
+        if (!isDisposed && getAnimatorInterface() === animatorInterface) {
+          animatorInterface.node.send('update')
+        }
       })
     }
   })
 
   onCleanup(() => {
+    isDisposed = true
+
     const animatorInterface = getAnimatorInterface()
 
     if (animatorInterface) {
