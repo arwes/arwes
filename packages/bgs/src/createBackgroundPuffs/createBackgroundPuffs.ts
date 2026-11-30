@@ -115,12 +115,13 @@ const createBackgroundPuffs = (props: CreateBackgroundPuffsProps): BackgroundPuf
 
   const createPuffsSets = (width: number, height: number): Puff[][] => {
     const { quantity, sets } = getSettings()
-    const puffsSetQuantity = Math.round(quantity / sets)
+    const puffsSetQuantity = Math.floor(quantity / sets)
+    const puffsSetRemainder = quantity % sets
 
     return Array(sets)
       .fill(null)
-      .map(() =>
-        Array(puffsSetQuantity)
+      .map((_, index) =>
+        Array(puffsSetQuantity + (index < puffsSetRemainder ? 1 : 0))
           .fill(null)
           .map(() => createPuff(width, height))
       )
