@@ -1,6 +1,10 @@
-const filterProps = <Props extends Record<string, unknown>>(
-  props: Props
-): { [P in keyof Props]: Exclude<Props[P], undefined> } => {
+type FilteredProps<Props> = {
+  [P in keyof Props as undefined extends Props[P] ? never : P]: Exclude<Props[P], undefined>
+} & {
+  [P in keyof Props as undefined extends Props[P] ? P : never]?: Exclude<Props[P], undefined>
+}
+
+const filterProps = <Props extends Record<string, unknown>>(props: Props): FilteredProps<Props> => {
   const propsNew: Record<string, unknown> = {}
   const keys = Object.keys(props)
 
@@ -10,7 +14,7 @@ const filterProps = <Props extends Record<string, unknown>>(
     }
   }
 
-  return propsNew as { [P in keyof Props]: Exclude<Props[P], undefined> }
+  return propsNew as FilteredProps<Props>
 }
 
 export { filterProps }

@@ -21,6 +21,7 @@
     "apps/play/**",
     "**/*.test.ts",
     "**/*.test.tsx",
+    "**/*.test-d.ts",
     "**/*.sandbox.ts",
     "**/*.sandbox.tsx"
   ]
