@@ -74,10 +74,12 @@ const animateTextDecipher = (props: AnimateTextDecipherProps): Animation => {
         deciphered[indexes[index]] = index < newPositionsLength
       }
 
+      let textIndex = 0
       const textsCurrent = textsReal.map((text) =>
         text
           .split('')
-          .map((char, index) => {
+          .map((char) => {
+            const index = textIndex++
             if (char === ' ') return ' '
             if (deciphered[index]) return char
             return characters[Math.round(Math.random() * (characters.length - 1))]
