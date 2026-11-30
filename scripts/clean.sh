@@ -1,7 +1,6 @@
 #!/bin/sh
 
 rm -rf ./node_modules/.cache
-rm -rf ./node_modules/@arwes
 
 rm -rf ./packages/*/build
 rm -rf ./packages/*/.turbo
