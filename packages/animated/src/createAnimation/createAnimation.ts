@@ -100,7 +100,7 @@ const createAnimation = (props: AnimationProps): Animation => {
     if (currentAnimationFrame !== null) {
       window.cancelAnimationFrame(currentAnimationFrame)
       currentAnimationFrame = null
-      onUpdate(ease(direction === 'reverse' ? 0 : 1))
+      onUpdate(direction === 'reverse' ? 1 - ease(1) : ease(1))
       onFinish?.()
       done()
     }
