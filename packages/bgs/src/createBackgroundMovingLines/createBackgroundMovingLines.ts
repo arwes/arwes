@@ -45,7 +45,7 @@ const defaultProps: Required<CreateBackgroundMovingLinesSettings> = {
   sets: 5
 }
 
-const random = (min: number, max: number): number => (max - min) * Math.random()
+const random = (min: number, max: number): number => min + (max - min) * Math.random()
 const minmaxOverflow01 = (value: number): number =>
   Math.min(1, Math.max(0, value === 1 ? 1 : value % 1))
 
