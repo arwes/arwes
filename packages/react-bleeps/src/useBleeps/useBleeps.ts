@@ -15,11 +15,12 @@ const useBleeps = <
 >(
   props: UseBleepsProps = defaultProps
 ): Manager['bleeps'] => {
+  const bleepsManager = useContext(BleepsManagerContext)
+
   if (props.disabled) {
     return {}
   }
 
-  const bleepsManager = useContext(BleepsManagerContext)
   return bleepsManager?.bleeps ?? {}
 }
 
