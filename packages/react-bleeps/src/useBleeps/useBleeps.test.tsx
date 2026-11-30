@@ -1,6 +1,6 @@
 import { vi, test, expect, beforeEach, afterEach } from 'vitest'
 import type { ReactElement } from 'react'
-import React from 'react'
+import React, { useState } from 'react'
 import { render, cleanup } from '@testing-library/react'
 
 import { BleepsProvider } from '../BleepsProvider/index'
@@ -35,11 +35,43 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.restoreAllMocks()
+
   window.AudioContext = null as any
   window.Audio = null as any
   window.fetch = null as any
 
   cleanup()
+})
+
+test('Should preserve hook order when disabled changes', () => {
+  const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+  const Button = ({ disabled }: { disabled: boolean }): ReactElement => {
+    const bleeps = useBleeps({ disabled })
+    const [label] = useState('Click')
+
+    return <button>{Object.keys(bleeps).length ? label : 'Disabled'}</button>
+  }
+
+  const renderProvider = (disabled: boolean): ReactElement => (
+    <BleepsProvider
+      bleeps={{
+        click: {
+          sources: [{ src: 'audio.mp3', type: 'audio/mpeg' }],
+          preload: false
+        }
+      }}
+    >
+      <Button disabled={disabled} />
+    </BleepsProvider>
+  )
+
+  const { getByRole, rerender } = render(renderProvider(false))
+  expect(getByRole('button').textContent).toBe('Click')
+
+  rerender(renderProvider(true))
+  expect(getByRole('button').textContent).toBe('Disabled')
+  expect(consoleError).not.toHaveBeenCalled()
 })
 
 test('Should render bleeps provider content', () => {
