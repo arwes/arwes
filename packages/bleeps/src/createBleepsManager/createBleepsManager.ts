@@ -14,10 +14,40 @@ import { createBleep } from '../createBleep/index.js'
 
 const categoryNames = Object.keys(BLEEPS_CATEGORIES) as BleepCategory[]
 
+const cloneGeneralProps = (props: BleepGeneralProps): BleepGeneralProps => ({
+  ...props,
+  ...(props.fetchHeaders ? { fetchHeaders: new Headers(props.fetchHeaders) } : {})
+})
+
 const createBleepsManager = <Names extends string>(
   propsInitials: BleepsManagerProps<Names>
 ): BleepsManager<Names> => {
-  const props: BleepsManagerProps<Names> = structuredClone(propsInitials)
+  const props: BleepsManagerProps<Names> = {
+    ...propsInitials,
+    master: propsInitials.master ? { ...propsInitials.master } : undefined,
+    common: propsInitials.common ? cloneGeneralProps(propsInitials.common) : undefined,
+    categories: propsInitials.categories
+      ? (Object.fromEntries(
+          Object.entries(propsInitials.categories).map(([category, categoryProps]) => [
+            category,
+            categoryProps ? cloneGeneralProps(categoryProps) : undefined
+          ])
+        ) as BleepsManagerProps<Names>['categories'])
+      : undefined,
+    bleeps: Object.fromEntries(
+      Object.keys(propsInitials.bleeps).map((bleepName) => {
+        const bleepProps = propsInitials.bleeps[bleepName as Names]
+
+        return [
+          bleepName,
+          {
+            ...cloneGeneralProps(bleepProps),
+            sources: bleepProps.sources.map((source) => ({ ...source }))
+          }
+        ]
+      })
+    ) as BleepsManagerProps<Names>['bleeps']
+  }
 
   // In non-browser environments, the bleeps manager is still created but without
   // actual functionalities.

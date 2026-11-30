@@ -1,5 +1,6 @@
 import { vi, test, expect, beforeEach, afterEach } from 'vitest'
 
+import type { BleepsManagerPropsUpdatable } from '../types.js'
 import { createBleepsManager } from './createBleepsManager'
 
 beforeEach(() => {
@@ -38,6 +39,31 @@ test('Should create bleeps manager structure', () => {
     unload: expect.any(Function),
     update: expect.any(Function)
   })
+})
+
+test('Should create bleeps manager with fetch headers', () => {
+  const fetchHeaders = new Headers({ Authorization: 'Bearer token' })
+
+  const bleepsManager = createBleepsManager({
+    common: { fetchHeaders },
+    bleeps: {
+      click: {
+        sources: [{ src: 'click.mp3', type: 'audio/mpeg' }],
+        preload: false
+      }
+    }
+  })
+
+  expect(bleepsManager.bleeps.click).not.toBeNull()
+  expect(fetchHeaders.get('Authorization')).toBe('Bearer token')
+})
+
+test('Should allow partial bleep updates', () => {
+  const update: BleepsManagerPropsUpdatable<'click' | 'type'> = {
+    bleeps: { click: { volume: 0.5 } }
+  }
+
+  expect(update.bleeps?.click?.volume).toBe(0.5)
 })
 
 test('Should console error if unknown bleep is accessed', () => {
