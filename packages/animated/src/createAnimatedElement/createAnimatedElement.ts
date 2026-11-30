@@ -8,7 +8,7 @@ import { applyAnimatedCSSProps } from '../applyAnimatedCSSProps/index.js'
 import { transition, fade, flicker, draw } from '../transitions/index.js'
 
 type AnimatedElementPropsSettings<Element = HTMLElement | SVGElement> = {
-  animated: AnimatedProp
+  animated?: Exclude<AnimatedProp, undefined>
   hideOnExited?: undefined | boolean
   hideOnEntered?: undefined | boolean
   renderInitials?: undefined | boolean
@@ -41,11 +41,16 @@ const createAnimatedElement = <Element extends HTMLElement | SVGElement = HTMLEl
 ): AnimatedElement<Element> => {
   const { element, animator } = props
 
-  const getSettings = (): AnimatedElementPropsSettings<Element> => ({
-    hideOnExited: true,
-    renderInitials: true,
-    ...filterProps(props.settingsRef.current)
-  })
+  const getSettings = (): AnimatedElementPropsSettings<Element> => {
+    const { animated, hideOnExited, hideOnEntered, renderInitials, onTransition } =
+      props.settingsRef.current
+
+    return {
+      hideOnExited: hideOnExited ?? true,
+      renderInitials: renderInitials ?? true,
+      ...filterProps({ animated, hideOnEntered, onTransition })
+    }
+  }
 
   const animations = new Set<AnimatedAnimationFunctionReturn>()
 

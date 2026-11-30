@@ -14,7 +14,7 @@ import type {
 
 type AnimatedXElementPropsSettings<States extends string> = {
   state: States
-  animated: AnimatedXProp<States>
+  animated?: Exclude<AnimatedXProp<States>, undefined>
   hideOnStates?: States[] | undefined
   renderInitials?: boolean | undefined
 }
@@ -40,11 +40,16 @@ const createAnimatedXElement = <
 ): AnimatedXElement => {
   const { element } = props
 
-  const getSettings = (): AnimatedXElementPropsSettings<States> => ({
-    hideOnStates: [],
-    renderInitials: true,
-    ...filterProps(props.settingsRef.current)
-  })
+  const getSettings = (): AnimatedXElementPropsSettings<States> => {
+    const { state, animated, hideOnStates, renderInitials } = props.settingsRef.current
+
+    return {
+      state,
+      hideOnStates: hideOnStates ?? [],
+      renderInitials: renderInitials ?? true,
+      ...filterProps({ animated })
+    }
+  }
 
   let stateLastExecuted = props.settingsRef.current.state
 
