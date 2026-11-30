@@ -287,6 +287,22 @@ test('Should complete animation', () => {
   expect(cancel).not.toHaveBeenCalled()
 })
 
+test('Should complete reverse animation at the natural easing endpoint', () => {
+  const update = vi.fn()
+  const animation = createAnimation({
+    duration: 1,
+    easing: (x) => x * 2,
+    direction: 'reverse',
+    onUpdate: update
+  })
+
+  moveTimeTo(0.5)
+  animation.complete()
+
+  expect(animation.isPending()).toBe(false)
+  expect(update).toHaveBeenLastCalledWith(-1)
+})
+
 test('Should complete animation on direction="reverse"', () => {
   const update = vi.fn()
   const finish = vi.fn()
