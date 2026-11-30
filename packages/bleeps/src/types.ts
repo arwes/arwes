@@ -82,7 +82,7 @@ export type BleepsManagerPropsUpdatable<Names extends string = string> = {
   categories?: {
     [P in BleepCategory]?: BleepsManagerPropsGeneralUpdatable
   }
-  bleeps?: Record<Names, BleepsManagerPropsBleepUpdatable>
+  bleeps?: Partial<Record<Names, BleepsManagerPropsBleepUpdatable>>
 }
 
 export type BleepsManager<Names extends string = string> = {
