@@ -32,9 +32,7 @@
       "import": "./build/esm/index.js",
       "require": "./build/cjs/index.js"
     },
-    "./build/": {
-      "default": "./build/"
-    }
+    "./build/*": "./build/*"
   },
   "types": "./build/esm/index.d.ts",
   "module": "./build/esm/index.js",
